@@ -1,0 +1,43 @@
+<div class="container">
+  <h2>Usuarios</h2>
+
+  <button (click)="buscar()" [disabled]="cargando">
+    {{ cargando ? 'Cargando...' : 'Buscar' }}
+  </button>
+
+  @if (error) {
+    <p style="color:crimson">{{ error }}</p>
+  }
+
+  @if (usuarios.length === 0 && !cargando && !error) {
+    <p>No hay usuarios para mostrar.</p>
+  }
+
+  @if (usuarios.length > 0) {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th (click)="toggleSortId()"
+              style="cursor:pointer;"
+              [attr.aria-sort]="sortDirection === 'asc' ? 'ascending' : 'descending'">
+            ID
+            <span>@if (sortDirection === 'asc') { ▲ } @else { ▼ }</span>
+          </th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Correo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of usuariosOrdenados; track u.id) {
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.nombre }}</td>
+            <td>{{ u.apellido }}</td>
+            <td>{{ u.correo }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
